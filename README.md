@@ -1,6 +1,8 @@
-# Crib Cloud | Full-Stack Application
+# Crib Cloud | Flagship Full-Stack Project
 
-A full-stack software project by Avinash Dubey, developed around the MERN ecosystem.
+**Avinash Dubey — B.Tech Major Project**
+
+Crib Cloud is my major B.Tech project, developed around the MERN ecosystem and featured as a flagship project in my engineering portfolio.
 
 ## Engineering focus
 
