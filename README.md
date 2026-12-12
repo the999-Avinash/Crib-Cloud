@@ -1,31 +1,105 @@
-# Crib Cloud | Flagship Full-Stack Project
+# Crib Cloud
 
-**Avinash Dubey — B.Tech Major Project**
+### Cloud-enabled rental property management platform
 
-Crib Cloud is my major B.Tech project, developed around the MERN ecosystem and featured as a flagship project in my engineering portfolio.
+**Flagship B.Tech major project — Avinash Dubey**
 
-## Engineering focus
+![Next.js](https://img.shields.io/badge/Next.js-15-000000) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1) ![AWS](https://img.shields.io/badge/AWS-Cloud-FF9900)
 
-- Component-based web interfaces
-- Server-side application logic and API integration
-- Database-backed application workflows
+## Overview
 
-## Repository access
+Crib Cloud brings rental property discovery and management into a single full-stack application. Its domain model connects properties, tenants, managers, rental applications, leases and payment records.
+
+## Engineering highlights
+
+- Property catalog with amenities, pricing, images and location information.
+- Tenant and manager domains with role-specific API middleware.
+- Relational data models for applications, leases, favorites and payment records.
+- Geographic coordinates backed by PostgreSQL and PostGIS.
+- Cloud-oriented dependencies for authentication, object storage and map interfaces.
+
+These highlights reflect the inspected source and database schema; end-to-end functionality has not been independently tested.
+
+## Technology stack
+
+| Layer | Technologies |
+| --- | --- |
+| Frontend | Next.js 15, React 19, TypeScript, Tailwind CSS |
+| State and interfaces | Redux Toolkit, Radix UI, Framer Motion |
+| Backend | Node.js, Express 5, TypeScript |
+| Database | PostgreSQL, PostGIS, Prisma |
+| Cloud and maps | AWS Amplify, AWS S3 SDK, Mapbox GL |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Next.js client] --> B[Express API]
+    B --> C[Prisma]
+    C --> D[(PostgreSQL / PostGIS)]
+    A -. cloud dependencies .-> E[AWS Amplify / Mapbox]
+    B -. storage SDK .-> F[AWS S3]
+```
+
+## Repository structure
+
+```text
+Crib-Cloud/
+├── client/              Next.js application
+│   ├── src/app/         Application pages
+│   └── package.json
+├── server/              Express API
+│   ├── src/index.ts     Server entry point
+│   ├── prisma/schema.prisma
+│   └── package.json
+└── README.md
+```
+
+## Local development
+
+Prerequisites: Node.js compatible with Next.js 15, npm, PostgreSQL with PostGIS, and the relevant cloud configuration.
 
 ```bash
 git clone https://github.com/the999-Avinash/Crib-Cloud.git
-cd Crib-Cloud
+cd Crib-Cloud/server
+npm install
 ```
 
-Inspect the application directories and their dependency manifests before installing or running the project. Exact setup commands, feature coverage and runtime behavior still require verification.
+Configure the server environment with a valid `DATABASE_URL` and `PORT`, plus any cloud settings required by the source. Never commit credentials. Review the database migrations and apply them to a development database before starting the server.
 
-## Documentation roadmap
+```bash
+npm run prisma:generate
+npm run dev
+```
 
-- Document application architecture and environment configuration
-- Add verified screenshots and demo links
-- Document API contracts and database models
-- Validate build, tests and deployment
+In another terminal, from the repository root:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+The client normally starts at http://localhost:3000. Review client-side API and cloud configuration before using the application.
+
+## API route groups
+
+| Route | Domain |
+| --- | --- |
+| /properties | Property catalog |
+| /tenants | Tenant operations (tenant middleware) |
+| /managers | Manager operations (manager middleware) |
+| /applications | Rental applications |
+| /leases | Lease operations |
+
+## Project status
+
+Source and architecture inspected; local build, cloud configuration, security review and end-to-end tests remain unverified. No live deployment is claimed.
 
 ## Author
 
-[Avinash Dubey](https://github.com/the999-Avinash)
+**Avinash Dubey** — iOS Developer | Full-Stack Developer | AI Engineering
+
+[GitHub](https://github.com/the999-Avinash) · [Portfolio source](https://github.com/the999-Avinash/portfolio)
+
+Original contributor credits and applicable third-party licenses remain respected.
