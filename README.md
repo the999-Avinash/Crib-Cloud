@@ -65,7 +65,7 @@ cd Crib-Cloud/server
 npm install
 ```
 
-Configure the server environment with a valid `DATABASE_URL` and `PORT`, plus any cloud settings required by the source. Never commit credentials. Review the database migrations and apply them to a development database before starting the server.
+Copy `server/.env.example` to `server/.env`. Configure `DATABASE_URL`, `PORT`, `COGNITO_ISSUER` and `COGNITO_CLIENT_ID` with your own development values, plus any cloud settings required by the source. Never commit credentials. Review the database migrations and apply them to a development database before starting the server.
 
 ```bash
 npm run prisma:generate
@@ -91,6 +91,10 @@ The client normally starts at http://localhost:3000. Review client-side API and 
 | /managers | Manager operations (manager middleware) |
 | /applications | Rental applications |
 | /leases | Lease operations |
+
+## Engineering checks
+
+GitHub Actions runs dependency installation, Prisma generation, TypeScript checks and authentication smoke tests. Run `node --test tests/*.test.cjs` from `server/` after installing dependencies. Check the Actions tab for actual results.
 
 ## Project status
 
