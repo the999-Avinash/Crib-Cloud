@@ -94,7 +94,7 @@ The client normally starts at http://localhost:3000. Review client-side API and 
 
 ## Engineering checks
 
-GitHub Actions runs dependency installation, Prisma generation, TypeScript checks and authentication smoke tests. Run `node --test tests/*.test.cjs` from `server/` after installing dependencies. Check the Actions tab for actual results.
+GitHub Actions runs dependency installation, Prisma generation, TypeScript checks, server compilation and authentication smoke tests. A separate dependency security audit checks client and server production dependency trees; high/critical findings fail that workflow. A green engineering check does not establish deployment readiness. Run `node --test tests/*.test.cjs` from `server/` after installing dependencies. Check the Actions tab for actual results.
 
 ## Project status
 
